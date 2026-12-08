@@ -24,11 +24,15 @@ const steps = [
   ['Gentle treatment', 'Care at your pace, with comfort first and no rushing.'],
   ['Stay smiling', 'Simple aftercare and reminders so your results last.'],
 ]
-const reviews = [
-  ['Sample review. Replace with a real patient quote about gentle care.', 'Implant patient'],
-  ['Sample review. Replace with a real quote about clear explanations.', 'Root canal patient'],
-  ['Sample review. Replace with a real quote about the smile makeover.', 'Whitening patient'],
-  ['Sample review. Replace with a real quote about braces.', 'Braces patient'],
+const visitHighlights = [
+  { t: 'A warm welcome', d: 'Tell us what’s on your mind, whether it’s discomfort, a routine check or a change you’d like to make.' },
+  { t: 'Clear next steps', d: 'We’ll explain what we find and talk through your options before treatment.' },
+  { t: 'Care at your pace', d: 'There’s room for your questions, comfort and simple aftercare guidance.' },
+]
+const sampleReviews = [
+  'The team explained everything clearly and helped me feel comfortable.',
+  'I appreciated having time to ask questions and understand my options.',
+  'The visit felt calm, and I left knowing what my next steps were.',
 ]
 
 function Tooth({ fill = '#fff' }: { fill?: string }) {
@@ -172,20 +176,42 @@ export default function App() {
         <section id="results" className="sec results">
           <Compare />
           <div className="rv">
-            <h2>Drag to see the difference</h2>
-            <p>Before and after photos are shown only with patient consent. Add yours to <code>public/images</code> and this slider uses them.</p>
-            <ul className="ticks"><li>Photo and video gallery</li><li>Results shared with consent</li><li>Follow Daanta on social media</li></ul>
+            <p className="eyebrow">Every smile is unique</p>
+            <h2>A little look at what’s possible.</h2>
+            <p>Explore this smile comparison, then talk with us about goals and treatment options that may suit you. Results vary from person to person.</p>
+            <ul className="ticks"><li>Care options explained clearly</li><li>A plan shaped around your needs</li><li>Patient photos shared only with permission</li></ul>
           </div>
         </section>
 
         <section id="reviews" className="sec rev">
-          <h2 className="rv">Stories from our patients</h2>
-          <div className="mason">
-            {reviews.map(([q, n], k) => (
-              <figure className="qcard rv" style={{ transitionDelay: `${k * 80}ms` }} key={k}>
-                <div className="stars">★★★★★</div><blockquote>{q}</blockquote><figcaption>{n}</figcaption>
-              </figure>
+          <div className="expectation-head rv">
+            <p className="eyebrow">The Daanta approach</p>
+            <h2>Care that puts you at ease.</h2>
+            <p>From your first question to your aftercare, we want every step to feel clear and comfortable.</p>
+          </div>
+          <div className="promise-grid">
+            {visitHighlights.map(({ t, d }, k) => (
+              <article className="promise-card rv" style={{ transitionDelay: `${k * 80}ms` }} key={t}>
+                <span className="promise-index">0{k + 1}</span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </article>
             ))}
+          </div>
+          <div className="sample-reviews rv">
+            <div className="sample-reviews-head">
+              <h3>Sample reviews</h3>
+              <p>Example wording only—not real patient feedback. Replace with consented reviews before publishing.</p>
+            </div>
+            <div className="sample-review-grid">
+              {sampleReviews.map((review, k) => (
+                <figure className="sample-review" key={review}>
+                  <span className="sample-quote" aria-hidden="true">“</span>
+                  <blockquote>{review}</blockquote>
+                  <figcaption>Example {k + 1}</figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </section>
 
