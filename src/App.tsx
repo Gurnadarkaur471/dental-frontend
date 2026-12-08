@@ -6,12 +6,17 @@ const ADDR2 = 'Maharaja Aggarsen Charitable Dispensary, Senior Citizen Home, Nea
 const map = (q: string) => `https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed`
 
 const services = [
-  { t: 'Dental implants', d: 'Durable, natural-looking replacements for missing teeth, placed by a certified implantologist.', img: 'svc-implants.jpg', h: 18 },
-  { t: 'Root canal (RCT)', d: 'Comfortable treatment that saves a painful tooth and ends the ache.', img: 'svc-rct.jpg', h: 170 },
-  { t: 'Braces & orthodontics', d: 'Straighter teeth and a better bite, for children, teens and adults.', img: 'svc-braces.jpg', h: 205 },
-  { t: 'Whitening & smile makeover', d: 'Brighter, even teeth and a smile designed around your face.', img: 'svc-whitening.jpg', h: 45 },
-  { t: 'Cosmetic dentistry', d: 'Fix chips, gaps and stains so your smile looks natural.', img: 'svc-cosmetic.jpg', h: 330 },
-  { t: 'General & preventive care', d: 'Check-ups, cleaning and fillings that keep small problems small.', img: 'svc-general.jpg', h: 140 },
+  { t: 'Dental implants', d: 'Durable, natural-looking replacements for missing teeth, placed by a certified implantologist.', img: '1.jpg', h: 18 },
+  { t: 'Root canal (RCT)', d: 'Comfortable treatment that saves a painful tooth and ends the ache.', img: 'images (3).jpeg', h: 170 },
+  { t: 'Braces & orthodontics', d: 'Straighter teeth and a better bite, for children, teens and adults.', img: 'images (4).jpeg', h: 205 },
+  { t: 'Whitening & smile makeover', d: 'Brighter, even teeth and a smile designed around your face.', img: 'teethwhitenening.jpeg', h: 45 },
+  { t: 'Cosmetic dentistry', d: 'Fix chips, gaps and stains so your smile looks natural.', img: 'images (5).jpeg', h: 330 },
+  { t: 'General & preventive care', d: 'Check-ups, cleaning and fillings that keep small problems small.', img: 'images (1).jpeg', h: 140 },
+]
+const smileNotes = [
+  'A little more comfort. A lot more reasons to smile.',
+  'Your smile is yours. Your care should be, too.',
+  'Small steps today can make brighter days tomorrow.',
 ]
 const steps = [
   ['Say hello', 'Book on WhatsApp or call us. Tell us if it is pain, looks or a routine check.'],
@@ -48,8 +53,8 @@ function Compare() {
   const [v, setV] = useState(50)
   return (
     <div className="cmp">
-      <Ph n="after.jpg" alt="After treatment" h={170} cls="fill" />
-      <Ph n="before.jpg" alt="Before treatment" h={45} cls="fill top" />
+      <Ph n="Screenshot 2026-12-08 230641.png" alt="Smile after whitening" h={170} cls="fill" />
+      <Ph n="Screenshot 2026-12-08 230631.png" alt="Smile before whitening" h={45} cls="fill top" />
       <style>{`.cmp .top{clip-path:inset(0 ${100 - v}% 0 0)}`}</style>
       <span className="tag l">Before</span><span className="tag r">After</span>
       <div className="knob" style={{ left: `${v}%` }}>⇄</div>
@@ -62,6 +67,8 @@ export default function App() {
   const [open, setOpen] = useState(false)
   const [sent, setSent] = useState(false)
   const [loc, setLoc] = useState(ADDR1)
+  const [smileNote, setSmileNote] = useState(0)
+  const [selectedService, setSelectedService] = useState(services[0].t)
 
   useEffect(() => {
     const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: 0.12 })
@@ -91,16 +98,22 @@ export default function App() {
       <main id="top">
         <section className="hero">
           <div className="hero-txt">
-            <p className="pill">Dugri, Ludhiana</p>
-            <h1>Smiles that feel as good as they look.</h1>
-            <p className="lead">Implants, root canals, braces and smile makeovers with Dr. Cheshta Sharma, explained clearly and done gently.</p>
+            <p className="pill">Gentle dental care · Dugri, Ludhiana</p>
+            <h1><span>Smile brighter.</span><br /><span className="heading-accent">Feel cared for.</span></h1>
+            <p className="lead">Thoughtful care for healthier smiles, with Dr. Cheshta Sharma. Implants, root canals, braces and smile makeovers—clearly explained and gently done.</p>
             <div className="row"><a className="btn coral" href="#book">Book an appointment</a><a className="btn ghost" href={`tel:${TEL}`}>Call {PHONE}</a></div>
+            <div className="smile-note" aria-live="polite">
+              <span className="note-mark" aria-hidden="true">“</span>
+              <p>{smileNotes[smileNote]}</p>
+              <button type="button" aria-label="Show another smile note" onClick={() => setSmileNote((smileNote + 1) % smileNotes.length)}>↻</button>
+            </div>
           </div>
           <div className="hero-art">
-            <Ph n="hero.jpg" alt="Smiling patient" cls="arch" h={165} />
+            <Ph n="images.jpeg" alt="Patient receiving dental care" cls="arch" h={165} />
             <div className="chip c1"><b>Certified</b><span>Implantologist</span></div>
             <div className="chip c2"><b>B.D.S. (Pb.)</b><span>Dr. Cheshta Sharma</span></div>
             <div className="chip c3"><span className="dot" />Booking open on WhatsApp</div>
+            <span className="hero-spark" aria-hidden="true">✳</span>
           </div>
         </section>
 
@@ -108,17 +121,37 @@ export default function App() {
           <div>{[...services, ...services].map((s, i) => <span key={i}>{s.t}<i>✦</i></span>)}</div>
         </div>
 
-        <section id="services" className="sec dark">
-          <div className="head rv"><h2>Treatments for every stage of your smile</h2><p>From a routine clean to a full makeover, all under one roof.</p></div>
-          {services.map(s => (
-            <article className="row-s rv" key={s.t}>
-              <h3>{s.t}</h3><p>{s.d}</p><Ph n={s.img} alt={s.t} h={s.h} cls="thumb" />
-            </article>
-          ))}
+        <section id="services" className="sec services">
+          <div className="head rv">
+            <p className="eyebrow">Care for every kind of smile</p>
+            <h2>Find the care that feels right for you.</h2>
+            <p>From a routine clean to a full smile makeover, start with a conversation. We’ll help you understand your options.</p>
+          </div>
+          <div className="service-grid">
+            {services.map((s, i) => (
+              <article className="service-card rv" style={{ transitionDelay: `${i * 70}ms` }} key={s.t}>
+                <Ph n={s.img} alt={s.t} h={s.h} cls="service-photo" />
+                <div className="service-copy">
+                  <span className="service-number">0{i + 1}</span>
+                  <h3>{s.t}</h3>
+                  <p>{s.d}</p>
+                  <button type="button" className="service-link" onClick={() => {
+                    setSelectedService(s.t)
+                    document.getElementById('book')?.scrollIntoView({ behavior: 'smooth' })
+                  }}>Ask about this <span aria-hidden="true">↗</span></button>
+                </div>
+              </article>
+            ))}
+          </div>
+          <aside className="care-callout rv">
+            <Ph n="images (6).jpeg" alt="Toothache illustration" cls="callout-photo" h={110} />
+            <div><p className="eyebrow">Tooth bothering you?</p><h3>Let’s talk about getting you comfortable.</h3></div>
+            <a className="btn callout-btn" href={`tel:${TEL}`}>Call {PHONE} <span aria-hidden="true">↗</span></a>
+          </aside>
         </section>
 
         <section id="doctor" className="sec doc">
-          <Ph n="doctor.jpg" alt="Dr. Cheshta Sharma" cls="portrait rv" h={160} />
+          <Ph n="chestha.jpg" alt="Dr. Cheshta Sharma" cls="portrait rv" h={160} />
           <div className="rv">
             <h2>Meet Dr. Cheshta Sharma</h2>
             <p>A dentist with a B.D.S. (Pb.) and certified implantologist, Dr. Sharma built Daanta around one idea: dental care should be calm, honest and gentle.</p>
@@ -161,12 +194,12 @@ export default function App() {
             <h2>Book your visit</h2>
             <p>Send your details and we will confirm your slot on WhatsApp.</p>
             <p className="big">{PHONE}</p>
-            <Ph n="step.jpg" alt="Clinic" cls="side" h={170} />
+            <Ph n="images (2).jpeg" alt="Child receiving a dental check-up" cls="side" h={170} />
           </div>
           <form onSubmit={submit} className="rv">
             <label>Your name<input name="name" required placeholder="Full name" /></label>
             <label>Phone<input name="phone" required type="tel" placeholder="10-digit mobile number" /></label>
-            <label>Treatment<select name="svc">{services.map(s => <option key={s.t}>{s.t}</option>)}<option>Not sure yet</option></select></label>
+            <label>Treatment<select name="svc" value={selectedService} onChange={e => setSelectedService(e.target.value)}>{services.map(s => <option key={s.t}>{s.t}</option>)}<option>Not sure yet</option></select></label>
             <label>Preferred date<input name="date" type="date" /></label>
             <label>Anything we should know?<textarea name="note" rows={3} /></label>
             <button className="btn coral" type="submit">Send on WhatsApp</button>
