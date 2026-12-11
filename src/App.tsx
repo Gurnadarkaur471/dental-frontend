@@ -1,8 +1,8 @@
 import { useEffect, useState, FormEvent } from 'react'
 
 const PHONE = '99150-08626', TEL = '+919915008626', WA = '919915008626', EMAIL = 'wegentledental@gmail.com'
-const ADDR1 = '#2259, Backside Ram Lal Bhasin School, Dugri, Phase-I, Ludhiana'
-const ADDR2 = 'Maharaja Aggarsen Charitable Dispensary, Senior Citizen Home, Near Shifaly School, Sunder Nagar, Ludhiana'
+const CLINIC_NAME = 'Cheshta Smile Centre'
+const DUGRI_ADDRESS = '#2259, Backside Ram Lal Bhasin School, Dugri, Phase-I, Ludhiana'
 const DUGRI_COORDS = '30.8793938261727,75.83549490530852'
 const map = (q: string) => `https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed`
 
@@ -31,10 +31,10 @@ const patientReviews = [
   { text: 'Best dentist in the city,Dr Chestha Bhardwaj is a dedicated and competent doctor, he has a skillful hand and he listens very patiently and clear all your doubt n fears.keep up the good work,highly recommended to everyone', name: 'Agampreet Singh', initials: 'AS' },
 ]
 const galleryPhotos = [
-  { src: 'gallery1.png', alt: 'Daanta Dental clinic exterior at night', caption: 'Our clinic' },
+  { src: 'gallery1.png', alt: 'Cheshta Smile Centre exterior at night', caption: 'Our clinic' },
   { src: 'gallery2.jpeg', alt: 'Dental studio sign in the waiting area', caption: 'A warm welcome' },
   // { src: 'gallery3.jpeg', alt: 'Clinic entrance and reception area', caption: 'Step inside' },
-  { src: 'gallery4.jpeg', alt: 'Reception desk at Daanta Dental', caption: 'Reception' },
+  { src: 'gallery4.jpeg', alt: 'Reception desk at Cheshta Smile Centre', caption: 'Reception' },
   { src: 'gallery5.jpeg', alt: 'Clinic shelves and patient amenities', caption: 'Thoughtful details' },
   { src: 'gallery6.jpeg', alt: 'Dental tools and equipment', caption: 'Modern technology' },
 ]
@@ -60,9 +60,9 @@ function Ph({ n, alt, cls = '', h = 170 }: { n: string; alt: string; cls?: strin
 function SocialLinks({ className }: { className: string }) {
   return (
     <div className={className}>
-      <a href={`https://wa.me/${WA}`} target="_blank" rel="noreferrer" aria-label="Daanta Dental on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.3-4.7a8.5 8.5 0 1 1 16.2-4.3Z" /><path d="M8.4 7.6c-.3.3-.5.8-.4 1.4.1.6.5 1.5 1.1 2.3a10 10 0 0 0 3.1 2.9c1 .6 1.8.8 2.4.8.5 0 .9-.3 1.2-.6.2-.3.4-.8.4-1.1l-1.9-.9-.8.9c-.2.2-.5.2-.7.1a7.1 7.1 0 0 1-3-2.9c-.1-.2-.1-.5.1-.7l.6-.7-.8-1.8-.7.3Z" /></svg></a>
-      <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Daanta Dental on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a5 5 0 0 0-5 5v3H6v4h3v6h4v-6h3l1-4h-4V9a1 1 0 0 1 1-1Z" /></svg></a>
-      <a href="https://www.instagram.com/drcheshta_smile_centre/" target="_blank" rel="noreferrer" aria-label="Daanta Dental on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle className="icon-fill" cx="17.5" cy="6.5" r="1" /></svg></a>
+      <a href={`https://wa.me/${WA}`} target="_blank" rel="noreferrer" aria-label={`${CLINIC_NAME} on WhatsApp`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.3-4.7a8.5 8.5 0 1 1 16.2-4.3Z" /><path d="M8.4 7.6c-.3.3-.5.8-.4 1.4.1.6.5 1.5 1.1 2.3a10 10 0 0 0 3.1 2.9c1 .6 1.8.8 2.4.8.5 0 .9-.3 1.2-.6.2-.3.4-.8.4-1.1l-1.9-.9-.8.9c-.2.2-.5.2-.7.1a7.1 7.1 0 0 1-3-2.9c-.1-.2-.1-.5.1-.7l.6-.7-.8-1.8-.7.3Z" /></svg></a>
+      <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label={`${CLINIC_NAME} on Facebook`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a5 5 0 0 0-5 5v3H6v4h3v6h4v-6h3l1-4h-4V9a1 1 0 0 1 1-1Z" /></svg></a>
+      <a href="https://www.instagram.com/drcheshta_smile_centre/" target="_blank" rel="noreferrer" aria-label={`${CLINIC_NAME} on Instagram`}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle className="icon-fill" cx="17.5" cy="6.5" r="1" /></svg></a>
     </div>
   )
 }
@@ -84,7 +84,6 @@ function Compare() {
 export default function App() {
   const [open, setOpen] = useState(false)
   const [sent, setSent] = useState(false)
-  const [loc, setLoc] = useState(ADDR1)
   const [smileNote, setSmileNote] = useState(0)
   const [selectedService, setSelectedService] = useState(services[0].t)
 
@@ -97,7 +96,7 @@ export default function App() {
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
-    const msg = `Hello Daanta Dental, I'd like to book an appointment.%0AName: ${f.get('name')}%0APhone: ${f.get('phone')}%0ATreatment: ${f.get('svc')}%0APreferred date: ${f.get('date')}%0ANote: ${f.get('note')}`
+    const msg = `Hello ${CLINIC_NAME}, I'd like to book an appointment.%0AName: ${f.get('name')}%0APhone: ${f.get('phone')}%0ATreatment: ${f.get('svc')}%0APreferred date: ${f.get('date')}%0ANote: ${f.get('note')}`
     setSent(true)
     window.open(`https://wa.me/${WA}?text=${msg}`, '_blank')
   }
@@ -112,7 +111,7 @@ export default function App() {
         <SocialLinks className="topbar-social social-links" />
       </div>
       <header className="nav">
-        <a className="brand" href="#top"><img className="brand-logo" src="/images/logo.jpeg" alt="Daanta Dental Clinic" />Daanta</a>
+        <a className="brand" href="#top"><img className="brand-logo" src="/images/logo.jpeg" alt={`${CLINIC_NAME} logo`} />{CLINIC_NAME}</a>
         <button className="burger" onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="primary-navigation">{open ? '×' : '☰'}</button>
         <button className={`menu-backdrop${open ? ' open' : ''}`} onClick={() => setOpen(false)} aria-label="Close menu" aria-hidden={!open} disabled={!open} />
         <nav id="primary-navigation" className={open ? 'open' : ''} onClick={() => setOpen(false)}>
@@ -180,9 +179,9 @@ export default function App() {
           <Ph n="chestha.jpg" alt="Dr. Cheshta Bhardwaj" cls="portrait rv" h={160} />
           <div className="rv">
             <h2>Meet Dr. Cheshta Bhardwaj</h2>
-            <p>A dentist with a B.D.S. and certified implantologist, Dr. Bhardwaj built Daanta around one idea: dental care should be calm, honest and gentle.</p>
+            <p>A dentist with a B.D.S. and certified implantologist, Dr. Bhardwaj built {CLINIC_NAME} around one idea: dental care should be calm, honest and gentle.</p>
             <p>You get a clear diagnosis, simple options and no surprises, whether you come for a check-up or a full smile makeover.</p>
-            <ul className="facts"><li><b>B.D.S. </b>Dental degree</li><li><b>Certified</b>Implantologist</li><li><b>2</b>Ludhiana locations</li></ul>
+            <ul className="facts"><li><b>B.D.S. </b>Dental degree</li><li><b>Certified</b>Implantologist</li><li><b>1</b>Ludhiana location</li></ul>
           </div>
         </section>
 
@@ -207,7 +206,7 @@ export default function App() {
 
         <section id="gallery" className="sec gallery">
           <div className="head rv">
-            <p className="eyebrow">A look around Daanta</p>
+            <p className="eyebrow">A look around {CLINIC_NAME}</p>
             <h2>Our clinic, in pictures.</h2>
             <p>A few views of our clinic and the spaces where we welcome you.</p>
           </div>
@@ -264,19 +263,15 @@ export default function App() {
         <section id="contact" className="sec contact rv">
           <div>
             <h2>Find us</h2>
-            <div className="tabs">
-              <button className={loc === ADDR1 ? 'on' : ''} onClick={() => setLoc(ADDR1)}>Dugri clinic</button>
-              <button className={loc === ADDR2 ? 'on' : ''} onClick={() => setLoc(ADDR2)}>Sunder Nagar</button>
-            </div>
-            <p>{loc}</p>
+            <p>{DUGRI_ADDRESS}</p>
             <p><a href={`tel:${TEL}`}>{PHONE}</a><br /><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
             <SocialLinks className="contact-social social-links" />
           </div>
-          <iframe title="Clinic map" src={map(loc === ADDR1 ? DUGRI_COORDS : loc)} loading="lazy" />
+          <iframe title="Clinic map" src={map(DUGRI_COORDS)} loading="lazy" />
         </section>
       </main>
 
-      <footer><span className="heart" /> Daanta Dental Clinic · Dr. Cheshta Bharadwaj, B.D.S. , Certified Implantologist · Ludhiana</footer>
+      <footer><span className="heart" /> {CLINIC_NAME} · Dr. Cheshta Bharadwaj, B.D.S., Certified Implantologist · Ludhiana</footer>
       <a className="wa" href={`https://wa.me/${WA}`} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><img src="/images/whatsapp.jpeg" alt="" /></a>
     </>
   )
