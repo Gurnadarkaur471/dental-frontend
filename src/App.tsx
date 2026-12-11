@@ -1,4 +1,5 @@
-import { useEffect, useState, FormEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { FormEvent, PointerEvent as ReactPointerEvent, TransitionEvent as ReactTransitionEvent } from 'react'
 
 const PHONE = '99150-08626', TEL = '+919915008626', WA = '919915008626', EMAIL = 'wegentledental@gmail.com'
 const CLINIC_NAME = 'Cheshta Smile Centre'
@@ -29,6 +30,8 @@ const patientReviews = [
   { text: 'One of the best dental clinics. The staff is polite and cooperative, doctors explain everything properly, and treatment is done with great care. Very neat and hygienic clinic', name: 'Gurnadar Kaur', initials: 'GK' },
   { text: 'I recently visited Daanta Dental Clinic and was really impressed with the service. The dentist was very knowledgeable and took time to understand my problem before suggesting the best treatment. The whole process was smooth and comfortable. The clinic has a calm environment and uses modern equipment.', name: 'Taranpreet Kaur', initials: 'TK' },
   { text: 'Best dentist in the city,Dr Chestha Bhardwaj is a dedicated and competent doctor, he has a skillful hand and he listens very patiently and clear all your doubt n fears.keep up the good work,highly recommended to everyone', name: 'Agampreet Singh', initials: 'AS' },
+  { text: "My overall experience was tooo good , Dr Chestha explained me everything in detail, about my dental condition, procedures , the whole course of treatment, He is so competent in his work , down to earth person , I am so grateful that I chose Garg dental clinic, Don't think just Visit :)", name: 'Daisy Chawla', initials: 'DC' },
+  { text: 'I had a badly damaged wisdom tooth that needed to be removed, and chestha smile centre made the entire experience stress-free and also the post-treatment instructions were easy to follow, and my recovery was smooth. I truly appreciate the care and professionalism of the entire team.', name: 'Harleen Kaur', initials: 'HK' },
 ]
 const galleryPhotos = [
   { src: 'gallery1.png', alt: 'Cheshta Smile Centre exterior at night', caption: 'Our clinic' },
@@ -86,12 +89,85 @@ export default function App() {
   const [sent, setSent] = useState(false)
   const [smileNote, setSmileNote] = useState(0)
   const [selectedService, setSelectedService] = useState(services[0].t)
+  const [activePosition, setActivePosition] = useState(1)
+  const [reviewsPerView, setReviewsPerView] = useState(2)
+  const [isDragging, setIsDragging] = useState(false)
+  const [dragOffset, setDragOffset] = useState(0)
+  const [isJumping, setIsJumping] = useState(false)
+  const reviewDragStart = useRef<{ x: number; pointerId: number } | null>(null)
 
   useEffect(() => {
     const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: 0.12 })
     document.querySelectorAll('.rv').forEach(el => io.observe(el))
     return () => io.disconnect()
   }, [])
+
+  useEffect(() => {
+    const breakpoint = window.matchMedia('(max-width: 600px)')
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const updateReviewsPerView = () => {
+      setReviewsPerView(breakpoint.matches ? 1 : 2)
+      if (reducedMotion.matches) {
+        setActivePosition(current => ((current - 1 + patientReviews.length) % patientReviews.length) + 1)
+      }
+    }
+    updateReviewsPerView()
+    breakpoint.addEventListener('change', updateReviewsPerView)
+    reducedMotion.addEventListener('change', updateReviewsPerView)
+    return () => {
+      breakpoint.removeEventListener('change', updateReviewsPerView)
+      reducedMotion.removeEventListener('change', updateReviewsPerView)
+    }
+  }, [])
+
+  const reviewCount = patientReviews.length
+  const activeReview = (activePosition - 1 + reviewCount) % reviewCount
+  const carouselReviews = [
+    { review: patientReviews[reviewCount - 1], reviewIndex: reviewCount - 1, key: 'clone-before' },
+    ...patientReviews.map((review, reviewIndex) => ({ review, reviewIndex, key: review.name })),
+    ...patientReviews.slice(0, 2).map((review, reviewIndex) => ({ review, reviewIndex, key: `clone-after-${reviewIndex}` })),
+  ]
+  const stepReviewPosition = (direction: number) => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    setActivePosition(current => reducedMotion
+      ? ((current - 1 + direction + reviewCount) % reviewCount) + 1
+      : current + direction)
+  }
+  const startReviewDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    reviewDragStart.current = { x: event.clientX, pointerId: event.pointerId }
+    setIsDragging(true)
+    event.currentTarget.setPointerCapture(event.pointerId)
+    if (event.pointerType === 'mouse') event.preventDefault()
+  }
+  const moveReviewDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (reviewDragStart.current?.pointerId === event.pointerId) {
+      setDragOffset(event.clientX - reviewDragStart.current.x)
+    }
+  }
+  const endReviewDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = reviewDragStart.current
+    if (drag?.pointerId !== event.pointerId) return
+    const distance = event.clientX - drag.x
+    reviewDragStart.current = null
+    setDragOffset(0)
+    setIsDragging(false)
+    if (Math.abs(distance) > 48) stepReviewPosition(distance < 0 ? 1 : -1)
+  }
+  const cancelReviewDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (reviewDragStart.current?.pointerId !== event.pointerId) return
+    reviewDragStart.current = null
+    setDragOffset(0)
+    setIsDragging(false)
+  }
+  const finishReviewTransition = (event: ReactTransitionEvent<HTMLDivElement>) => {
+    if (event.target !== event.currentTarget || event.propertyName !== 'transform') return
+    const jumpTarget = activePosition === 0 ? reviewCount : activePosition === reviewCount + 1 ? 1 : null
+    if (jumpTarget === null) return
+    setIsJumping(true)
+    setActivePosition(jumpTarget)
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => setIsJumping(false)))
+  }
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -181,7 +257,7 @@ export default function App() {
             <h2>Meet Dr. Cheshta Bhardwaj</h2>
             <p>A dentist with a B.D.S. and certified implantologist, Dr. Bhardwaj built {CLINIC_NAME} around one idea: dental care should be calm, honest and gentle.</p>
             <p>You get a clear diagnosis, simple options and no surprises, whether you come for a check-up or a full smile makeover.</p>
-            <ul className="facts"><li><b>B.D.S. </b>Dental degree</li><li><b>Certified</b>Implantologist</li><li><b>1</b>Ludhiana location</li></ul>
+            <ul className="facts"><li><b>B.D.S. </b>Dental degree</li><li><b>Certified</b>Implantologist</li><li><b>Location</b>Ludhiana</li></ul>
           </div>
         </section>
 
@@ -223,21 +299,71 @@ export default function App() {
         <section id="reviews" className="sec rev">
           <div className="patient-reviews rv">
             <div className="sample-reviews-head">
-              <h3>Patient reviews</h3>
+              <div>
+                <h3>Patient reviews</h3>
+                <p className="testimonial-hint">Drag with your mouse or swipe to browse.</p>
+              </div>
             </div>
-            <div className="sample-review-grid">
-              {patientReviews.map(review => (
-                <figure className="sample-review" key={review.name}>
-                  <div className="reviewer">
-                    <span className="review-avatar" aria-hidden="true">{review.initials}</span>
-                    <div className="reviewer-details">
-                      <figcaption>{review.name}</figcaption>
-                      <span className="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+            <div className="testimonial-slider" role="region" aria-label="Patient testimonials" aria-roledescription="carousel">
+              <div
+                className={`testimonial-viewport${isDragging ? ' is-dragging' : ''}`}
+                onPointerDown={startReviewDrag}
+                onPointerMove={moveReviewDrag}
+                onPointerUp={endReviewDrag}
+                onPointerCancel={cancelReviewDrag}
+              >
+                <div
+                  className="testimonial-track"
+                  onTransitionEnd={finishReviewTransition}
+                  style={{
+                    width: `${carouselReviews.length * 100 / reviewsPerView}%`,
+                    transform: `translateX(calc(-${activePosition * 100 / carouselReviews.length}% + ${dragOffset}px))`,
+                    transition: isJumping || isDragging ? 'none' : undefined,
+                  }}
+                >
+                  {carouselReviews.map(({ review, reviewIndex, key }, i) => (
+                    <div
+                      className="testimonial-slide"
+                      key={key}
+                      role="group"
+                      aria-roledescription="slide"
+                      aria-label={`Review ${reviewIndex + 1} of ${reviewCount}: ${review.name}`}
+                      aria-hidden={i < activePosition || i >= activePosition + reviewsPerView}
+                      style={{ flex: `0 0 ${100 / carouselReviews.length}%` }}
+                    >
+                      <figure className="sample-review">
+                        <div className="reviewer">
+                          <span className="review-avatar" aria-hidden="true">{review.initials}</span>
+                          <div className="reviewer-details">
+                            <figcaption>{review.name}</figcaption>
+                            <span className="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                          </div>
+                        </div>
+                        <blockquote>{review.text}</blockquote>
+                      </figure>
                     </div>
-                  </div>
-                  <blockquote>{review.text}</blockquote>
-                </figure>
-              ))}
+                  ))}
+                </div>
+              </div>
+              <div className="testimonial-controls">
+                <button type="button" className="testimonial-arrow" aria-label="Previous review" onClick={() => stepReviewPosition(-1)}>‹</button>
+                <div className="testimonial-dots" role="group" aria-label="Choose a testimonial">
+                  {patientReviews.map((review, i) => (
+                    <button
+                      type="button"
+                      className={activeReview === i ? 'active' : ''}
+                      aria-label={`Show review ${i + 1}: ${review.name}`}
+                      aria-current={activeReview === i ? 'true' : undefined}
+                      onClick={() => { if (activeReview !== i) setActivePosition(i + 1) }}
+                      key={review.name}
+                    />
+                  ))}
+                </div>
+                <span className="testimonial-count" aria-live="polite" aria-atomic="true" aria-label={`Showing review ${activeReview + 1}${reviewsPerView === 2 ? ` and review ${(activeReview + 1) % reviewCount + 1}` : ''} of ${reviewCount}`}>
+                  {activeReview + 1}{reviewsPerView === 2 ? ` & ${(activeReview + 1) % reviewCount + 1}` : ''} / {reviewCount}
+                </span>
+                <button type="button" className="testimonial-arrow" aria-label="Next review" onClick={() => stepReviewPosition(1)}>›</button>
+              </div>
             </div>
           </div>
         </section>

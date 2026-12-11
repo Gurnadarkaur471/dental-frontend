@@ -172,8 +172,24 @@ footer{padding:1.6rem 5vw;text-align:center;background:var(--deep2);color:#8fb0a
 .patient-reviews{margin-top:0;padding-top:0;border-top:0}
 .sample-reviews-head{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:1.4rem}
 .sample-reviews-head h3{color:var(--deep);font-size:clamp(1.5rem,3vw,2rem)}
-.sample-review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
 .sample-review{position:relative;min-height:190px;padding:1.4rem;border:1px solid rgba(20,43,70,.08);border-radius:20px;background:#fff;box-shadow:0 10px 24px rgba(20,43,70,.045)}
+.testimonial-slider{max-width:1000px;margin:0 auto}
+.testimonial-hint{margin:0;color:var(--charcoal);font-size:.92rem}
+.testimonial-viewport{overflow:hidden;border-radius:20px;touch-action:pan-y;cursor:grab}
+.testimonial-viewport.is-dragging{cursor:grabbing;user-select:none}
+.testimonial-track{display:flex;align-items:stretch;transition:transform .55s cubic-bezier(.22,1,.36,1);will-change:transform}
+.testimonial-slide{min-width:0;padding:0 .45rem}
+.testimonial-slide .sample-review{height:100%;min-height:220px;margin:0;transition:transform .25s ease,box-shadow .25s ease}
+.testimonial-slide .sample-review:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(20,43,70,.1)}
+.testimonial-controls{display:flex;align-items:center;justify-content:center;gap:.65rem;margin-top:1rem}
+.testimonial-arrow{width:44px;height:44px;display:grid;place-items:center;flex:none;border:1px solid rgba(20,43,70,.16);border-radius:50%;background:#fff;color:var(--deep);font-size:1.65rem;line-height:1;cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
+.testimonial-arrow:hover{background:var(--mint);border-color:var(--teal);transform:translateY(-1px)}
+.testimonial-arrow:active{transform:scale(.95)}
+.testimonial-dots{display:flex;align-items:center;gap:.4rem}
+.testimonial-dots button{width:12px;height:12px;padding:0;border:0;border-radius:50%;background:#c5d0d5;cursor:pointer;transition:width .2s,background .2s,transform .2s}
+.testimonial-dots button:hover{background:#83aaa6;transform:scale(1.08)}
+.testimonial-dots button.active{width:22px;border-radius:99px;background:var(--teal)}
+.testimonial-count{min-width:3.4rem;color:var(--charcoal);font-size:.88rem;text-align:center}
 .reviewer{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}
 .review-avatar{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;background:#e8f0fe;color:#174ea6;font-size:.9rem;font-weight:600}
 .reviewer-details{min-width:0}
@@ -210,7 +226,6 @@ footer{background:var(--deep2);color:#c1d2d3}
 
 @media(max-width:980px){
   .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sample-review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero{gap:2.5rem;padding-left:6vw;padding-right:6vw}
 }
@@ -227,8 +242,9 @@ footer{background:var(--deep2);color:#c1d2d3}
   .topbar-contact a:nth-child(2){display:none}
   .topbar-social{gap:.35rem}
   .nav{min-height:68px;padding:.8rem 5vw}
-  .brand{font-size:1.65rem}
-  .brand-logo{width:52px;height:52px}
+  .brand{min-width:0;gap:.45rem;font-size:clamp(1rem,5vw,1.35rem);white-space:nowrap}
+  .brand-logo{width:clamp(38px,12vw,48px);height:clamp(38px,12vw,48px);flex:none}
+  .burger{flex:none}
   .nav nav{gap:1rem}
   .hero{padding:3.5rem 6vw 4.5rem}
   .hero h1{font-size:clamp(2.7rem,12vw,4rem)}
@@ -240,10 +256,15 @@ footer{background:var(--deep2);color:#c1d2d3}
   .c3{left:2%;bottom:-1.5rem;font-size:.78rem}
   .smile-note{margin-top:1.5rem}
   .service-grid{grid-template-columns:1fr}
-  .sample-review-grid{grid-template-columns:1fr}
   .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
   .gallery-card{border-radius:14px}
   .sample-reviews-head{align-items:flex-start;flex-direction:column;gap:.5rem}
+  .testimonial-slide .sample-review{min-height:250px}
+  .testimonial-controls{width:calc(100% - 58px);margin-left:0;margin-right:58px;gap:.3rem}
+  .testimonial-arrow{width:34px;height:34px;font-size:1.4rem}
+  .testimonial-dots{gap:.2rem}
+  .testimonial-dots button{width:12px;height:12px}
+  .testimonial-dots button.active{width:18px}
   .service-photo{height:225px}
   .service-copy p{min-height:0}
   .care-callout{grid-template-columns:88px 1fr;gap:.9rem;padding:.8rem}
