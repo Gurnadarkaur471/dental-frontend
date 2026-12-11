@@ -201,7 +201,7 @@ export default function App() {
           <div className="hero-txt">
             <p className="pill">Gentle dental care · Dugri, Ludhiana</p>
             <h1><span>Smile brighter.</span><br /><span className="heading-accent">Feel cared for.</span></h1>
-            <p className="lead">Thoughtful care for healthier smiles, with Dr. Cheshta Bharadwaj. Implants, root canals, braces and smile makeovers—clearly explained and gently done.</p>
+            <p className="lead">Thoughtful care for healthier smiles, with Dr. Cheshta Bhardwaj. Implants, root canals, braces and smile makeovers—clearly explained and gently done.</p>
             <div className="row"><a className="btn coral" href="#book">Book an appointment</a><a className="btn ghost" href={`tel:${TEL}`}>Call {PHONE}</a></div>
             <div className="smile-note" aria-live="polite">
               <span className="note-mark" aria-hidden="true">“</span>
@@ -212,7 +212,7 @@ export default function App() {
           <div className="hero-art">
             <Ph n="images.jpeg" alt="Patient receiving dental care" cls="arch" h={165} />
             <div className="chip c1"><b>Certified</b><span>Implantologist</span></div>
-            <div className="chip c2"><b>B.D.S. </b><span>Dr. Cheshta Bharadwaj</span></div>
+            <div className="chip c2"><b>B.D.S. </b><span>Dr. Cheshta Bhardwaj</span></div>
             <div className="chip c3"><span className="dot" />Booking open on WhatsApp</div>
             <span className="hero-spark" aria-hidden="true">✳</span>
           </div>
@@ -397,7 +397,7 @@ export default function App() {
         </section>
       </main>
 
-      <footer><span className="heart" /> {CLINIC_NAME} · Dr. Cheshta Bharadwaj, B.D.S., Certified Implantologist · Ludhiana</footer>
+      <footer><span className="heart" /> {CLINIC_NAME} · Dr. Cheshta Bhardwaj, B.D.S., Certified Implantologist · Ludhiana</footer>
       <a className="wa" href={`https://wa.me/${WA}`} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><img src="/images/whatsapp.jpeg" alt="" /></a>
     </>
   )
