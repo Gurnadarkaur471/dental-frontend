@@ -257,7 +257,7 @@ export default function App() {
             <h2>Meet Dr. Cheshta Bhardwaj</h2>
             <p>A dentist with a B.D.S. and certified implantologist, Dr. Bhardwaj built {CLINIC_NAME} around one idea: dental care should be calm, honest and gentle.</p>
             <p>You get a clear diagnosis, simple options and no surprises, whether you come for a check-up or a full smile makeover.</p>
-            <ul className="facts"><li><b>B.D.S. </b>Dental degree</li><li><b>Certified</b>Implantologist</li><li><b>Location</b>Ludhiana</li></ul>
+            <ul className="facts"><li><b>B.D.S. </b>Dental degree</li><li><b>Certified</b>Implantologist</li></ul>
           </div>
         </section>
 
